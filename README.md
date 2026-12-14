@@ -89,20 +89,20 @@ gnokey maketx call -pkgpath "$PKG" \
   -gas-fee 5000ugnot -gas-wanted 5000000 -chainid onyx-1 \
   -remote "$REMOTE" <your-key>
 
-# 2. Claim it (another key)
+# 2. Claim it (another key) — <id> is the quest id returned by PostQuest
 gnokey maketx call -pkgpath "$PKG" \
-  -func "ClaimQuest" -args 0 -gas-fee 5000ugnot -gas-wanted 5000000 \
+  -func "ClaimQuest" -args "<id>" -gas-fee 5000ugnot -gas-wanted 5000000 \
   -chainid onyx-1 -remote "$REMOTE" <claimer-key>
 
 # 3. Submit proof (claimer key)
 gnokey maketx call -pkgpath "$PKG" \
-  -func "SubmitProof" -args 0 -args "https://example.com/proof" \
+  -func "SubmitProof" -args "<id>" -args "https://example.com/proof" \
   -gas-fee 5000ugnot -gas-wanted 5000000 -chainid onyx-1 \
   -remote "$REMOTE" <claimer-key>
 
 # 4. Approve it (poster key) — the escrow pays the claimer
 gnokey maketx call -pkgpath "$PKG" \
-  -func "ApproveProof" -args 0 -gas-fee 5000ugnot -gas-wanted 5000000 \
+  -func "ApproveProof" -args "<id>" -gas-fee 5000ugnot -gas-wanted 5000000 \
   -chainid onyx-1 -remote "$REMOTE" <poster-key>
 
 # Read-only: list quests, check one quest, check escrow
